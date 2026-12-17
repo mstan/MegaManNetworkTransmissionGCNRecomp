@@ -77,7 +77,7 @@ static bool has_bars(DrNativeCpu *cpu, u8 *mem) {
 }
 
 u32 mmnt_layer(DrNativeCpu *cpu, u8 *mem) {
-    const unsigned layer = cpu->gpr[31];
+    const unsigned layer = cpu->nonvolatile_gpr[31 - 14];
     const float ratio = dr_native_ui_view_pixel_aspect(640, 480);
     if (layer == 5) battle = ratio > 1.f && has_bars(cpu, mem);
     hud_layer = battle && layer >= 5 && layer <= 9 ? layer : 0;
