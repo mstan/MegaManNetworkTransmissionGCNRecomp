@@ -1,0 +1,45 @@
+{
+  "name": "Mega Man Network Transmission",
+  "disc_id": "GREE08",
+  "revision": 0,
+  "disc_number": 0,
+  "disc_size": 1459978240,
+  "disc_sha256": "b596e7dc070907c7a2a10547eb84e37ec506f0c2af7edfd63044b4a56ccb6b7f",
+  "dol_sha256": "be61c6fa2f678aa7c17521884c9e4b5efc3bd6d3dc11ebcb288b10a8974db79c",
+  "apploader_sha256": "fff1386be75156d3fed0056c2e426ca41ed4a90071adb5212891e05d058cf6bc",
+  "rel_count": 0,
+  "application": {
+    "executable": "MegaManNetworkTransmission",
+    "profile_name": "MegaManNetworkTransmission",
+    "players": 1,
+    "native_fps": 60,
+    "internal_scale": 2,
+    "interpolation_fps": 120,
+    "widescreen": true,
+    "receipt": "integrated-title/build.json"
+  },
+  "build": {
+    "recipe": "function-native",
+    "function_arguments": [
+      "function_native.pad_read",
+      "function_native.no_rel",
+      "function_native.no_rel",
+      "function_native.no_wait",
+      "function_native.no_wait",
+      "function_native.no_wait",
+      "function_native.thread_save",
+      "function_native.thread_rfi"
+    ],
+    "hooks": "runtime/hooks.py",
+    "sources": {
+      "DR_NATIVE_TITLE_HUD_SOURCE": "runtime/presentation.c"
+    }
+  },
+  "function_native": {
+    "pad_read": "0x802E9CB0",
+    "no_rel": 0,
+    "no_wait": 0,
+    "thread_save": "0x802E0B70",
+    "thread_rfi": "0x802DC758"
+  }
+}
