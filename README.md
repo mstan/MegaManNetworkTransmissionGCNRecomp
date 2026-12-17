@@ -8,8 +8,10 @@ disc image on the launcher Home screen and choose Play.
 
 Use Mods to choose Fit to screen, a fixed widescreen aspect, or the original
 framing. The camera hook adjusts the horizontal field of view and the bounds
-used to decide which objects are visible. The interface and movie projections
-stay centered. Internal resolution defaults to 2x. Frame interpolation targets
+used to decide which objects are visible. HP, MP, the equipped chip and the
+folder follow the left edge. The Custom gauge and chip details stay near
+the center. Fades cover the screen while menus and movies keep their original
+proportions. Internal resolution defaults to 2x. Frame interpolation targets
 120 fps on Windows and leaves the game's simulation clock alone.
 
 ## Developer build

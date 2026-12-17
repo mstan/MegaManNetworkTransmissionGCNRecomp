@@ -9,4 +9,11 @@ def after_dol(output, profile, options):
                        "    mmnt_camera(cpu, mem);", ""),
         "0x802E2934": ("    extern void mmnt_ortho(DrNativeCpu*);\n"
                        "    mmnt_ortho(cpu);", ""),
+        "0x801C74A4": ("    extern u32 mmnt_layer(DrNativeCpu*, u8*);\n"
+                       "    extern void dr_native_ui_view_end(DrNativeCpu*, u32);\n"
+                       "    const u32 view = mmnt_layer(cpu, mem);",
+                       "dr_native_ui_view_end(cpu, view);"),
+        "0x801C5520": ("    extern void mmnt_position(DrNativeCpu*, u8*, u32);\n"
+                       "    const u32 xy = cpu->gpr[4];",
+                       "mmnt_position(cpu, mem, xy);"),
     })
