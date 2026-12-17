@@ -16,4 +16,6 @@ def after_dol(output, profile, options):
         "0x801C5520": ("    extern void mmnt_position(DrNativeCpu*, u8*, u32);\n"
                        "    const u32 xy = cpu->gpr[4];",
                        "mmnt_position(cpu, mem, xy);"),
+        "0x801C6D38": ("    extern void mmnt_clip(DrNativeCpu*, u8*);\n"
+                       "    mmnt_clip(cpu, mem);", ""),
     })

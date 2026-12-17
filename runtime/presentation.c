@@ -65,6 +65,10 @@ void mmnt_ortho(DrNativeCpu *cpu) {
 static bool battle;
 static unsigned hud_layer;
 
+static float chip_shift(float margin) {
+    return fminf(margin, 65.f);
+}
+
 static bool has_bars(DrNativeCpu *cpu, u8 *mem) {
     const u32 layer = read32(cpu, mem, 0x804c29f4u + 7 * 4);
     const u32 list = read32(cpu, mem, layer + 0x44);
@@ -95,7 +99,7 @@ void mmnt_position(DrNativeCpu *cpu, u8 *mem, u32 xy) {
     float shift;
     if (y >= 400.f && y < 460.f && x >= 15.f && x < 550.f) {
         /* Folder, then chip details (220..550, center 385). */
-        shift = x < 220.f ? margin : fminf(margin, 65.f);
+        shift = x < 220.f ? margin : chip_shift(margin);
     } else if (y >= 30.f && y < 250.f && x >= 0.f && x < 160.f) {
         shift = margin;
     } else if (y >= 38.f && y <= 52.f && x >= 160.f && x < 522.f) {
@@ -104,4 +108,22 @@ void mmnt_position(DrNativeCpu *cpu, u8 *mem, u32 xy) {
         shift = fminf(margin, 21.f);
     } else return;
     store(cpu, mem, xy, x - shift);
+}
+
+/* The chip name has its own clipping rectangle. Scissors are expressed
+ * in framebuffer coordinates, outside the orthographic projection. Map
+ * both edges back to that space and round outwards to keep whole glyphs. */
+void mmnt_clip(DrNativeCpu *cpu, u8 *mem) {
+    if (hud_layer != 8) return;
+    const u32 rect = cpu->gpr[3];
+    const float x = scalar(cpu, mem, rect), y = scalar(cpu, mem, rect + 4);
+    if (x != 252.f || y != 424.f) return;
+    const float ratio = dr_native_ui_view_pixel_aspect(640, 480);
+    if (!(ratio > 1.f)) return;
+    const float margin = 320.f * (ratio - 1.f);
+    const float start = x + margin - chip_shift(margin);
+    const float left = floorf(start / ratio);
+    const float right = ceilf((start + scalar(cpu, mem, rect + 8)) / ratio);
+    store(cpu, mem, rect, left);
+    store(cpu, mem, rect + 8, right - left);
 }
