@@ -1,5 +1,16 @@
 # Mega Man Network Transmission
 
+> [!WARNING]
+> **Early preview — playtesters wanted**
+>
+> This game boots and appears to run well, but hasn’t been tested from start to finish.
+>
+> We’re sharing the source to show what [gcnllr](https://github.com/mstan/gcnllr) can do and find early playtesters. Build from source or [join RAID](https://discord.gg/Ad9BwSzctP) to request a playtest build.
+
+![Mega Man Network Transmission gameplay](docs/preview/01-firing-the-mega-buster.jpg)
+
+<a href="docs/preview/02-jumping-over-an-enemy.jpg"><img src="docs/preview/02-jumping-over-an-enemy.jpg" width="49%" alt="Mega Man Network Transmission — jumping over an enemy"></a> <a href="docs/preview/03-entering-den-area.jpg"><img src="docs/preview/03-entering-den-area.jpg" width="49%" alt="Mega Man Network Transmission — entering den area"></a>
+
 Single-player GameCube title for [gcnllr](https://github.com/mstan/gcnllr).
 The supported disc is the US release, GREE08 revision 0. Select your own
 disc image on the launcher Home screen and choose Play.
@@ -32,3 +43,13 @@ outside version control. Developer reviews use the additional build flag
 
 Original title integration code is MIT licensed. See the engine's
 [third-party notices](gcnllr/THIRD_PARTY.md) for dependency terms.
+
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
